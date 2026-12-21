@@ -1,0 +1,46 @@
+// Hari ke 6
+
+// Reference eror
+// const nama = "agus";
+
+// console.log(Nama);
+// //Uncaught ReferenceError: Nama is not defined at script,js:6:13
+
+// //Type of eror
+
+// const umur = 25;
+// umur = 17;
+// console.log(umur);
+//Failed to load resource: the server responded with a status of 404 (Not Found)
+
+// kalkulator umum
+const namaPengguna = prompt("Masukan nama anda : ");
+
+if (namaPengguna === null || namaPengguna.trim() === "") {
+  alert("Nama tidak boleh kosong");
+} else {
+  const tahunLahir = prompt("Masukan tahun lahir : ");
+  const tahun = Number(tahunLahir);
+
+  if (tahunLahir === null || tahunLahir.trim() === "") {
+    alert("Tahun tidak boleh kosong");
+  } else if (Number.isNaN(tahun) || tahun < 1925 || tahun > 2026) {
+    alert("Masukan tahun lahir yang benar");
+  } else {
+    let umur = 2026 - tahun;
+    const Sekarang = confirm("Apa ulang tahun anda sudah lewat?? ");
+
+    if (!Sekarang) {
+      umur -= 1;
+    }
+
+    const sim = umur >= 17 ? "Memenuhi syarat SIM" : "belum cukup umur";
+    const ringkasan = `Nama: ${namaPengguna.trim()}
+Tahun lahir: ${tahun}
+Umur: ${umur} tahun
+Status syarat SIM: ${sim}`;
+
+    alert(ringkasan);
+    console.log(ringkasan);
+  }
+}
